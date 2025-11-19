@@ -1,0 +1,12 @@
+# Sistema
+*.log
+*.lock
+*.bak
+*.tmp
+
+# Arquivos que podem aparecer por engano
+.DS_Store
+
+# Evita cache acidental
+*cache*
+*Cache*
