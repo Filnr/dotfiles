@@ -17,9 +17,10 @@ case "$SELECTED" in
 
         [ -z "$IMG" ] && exit
 
-        #Desativa o mpvaper
+        #Desativa o mpvaper e o hypaper para reiniciar e evitar problemas
         pkill mpvpaper
-
+        pkill hypaper
+  
         #Ativa o hypaper
         hyprpaper
 
@@ -40,9 +41,11 @@ case "$SELECTED" in
 
         # Mata o hyprpaper pra evitar conflito
         pkill hyprpaper
+        pkill mpvpaper
 
         # Inicia o live wallpaper em segundo plano
         mpvpaper -f -o "no-audio loop" eDP-1 "$FILE"
+        mpvpaper -f -o "no-audio loop" HDMI-A-1 "$FILE"
         ;;
 
     *)
